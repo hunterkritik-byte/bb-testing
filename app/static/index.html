@@ -13,9 +13,17 @@
   </header>
   <main class="shell">
     <section class="intro">
-      <p class="eyebrow">SECURITY RESEARCH WORKSPACE · v0.1</p>
-      <h1>Turn raw findings into<br><em>clear security reports.</em></h1>
-      <p class="lede">Add what you actually observed. BB Testing will structure it, improve the writing, and flag missing evidence without making up details.</p>
+      <p class="eyebrow">SECURITY RESEARCH WORKSPACE · v0.2</p>
+      <h1>Reports that sound<br><em>like your research.</em></h1>
+      <p class="lede">Train a reusable writing profile from your own past reports. Your style guides the wording; your supplied finding remains the only source of technical facts.</p>
+    </section>
+    <section class="panel voice-panel">
+      <div class="panel-head"><div><p class="eyebrow">VOICE ENGINE</p><h2>Researcher voice profile</h2></div><span id="voice-status" class="tag">NOT TRAINED</span></div>
+      <p class="helper">Paste 1–8 reports you wrote. The engine extracts writing habits—not vulnerability details—and saves the resulting style guide locally on this machine.</p>
+      <label>Previous reports<textarea id="voice-examples" rows="7" placeholder="Paste your own previously written security reports here. You can separate multiple examples with a line containing ---"></textarea></label>
+      <div class="actions"><button id="learn-voice" type="button">Learn my writing style ↗</button><button id="clear-voice" type="button" class="secondary">Delete profile</button></div>
+      <pre id="voice-preview" class="voice-preview">No saved writing profile loaded.</pre>
+      <p class="privacy-note">Examples are sent to the AI endpoint configured in your local .env file when you click Learn. Do not include credentials, personal data, or confidential customer information.</p>
     </section>
     <div class="workspace">
       <section class="panel form-panel">
@@ -41,9 +49,7 @@
       <section class="panel output-panel">
         <div class="panel-head"><div><p class="eyebrow">02 / REPORT OUTPUT</p><h2>Report preview</h2></div><span id="mode" class="tag">WAITING</span></div>
         <div id="warnings" class="warnings" hidden></div>
-        <pre id="output" class="output-placeholder">Your report will appear here.
-
-Tip: specific observations produce stronger reports. Missing information will be flagged rather than guessed.</pre>
+        <pre id="output" class="output-placeholder">Your report will appear here.</pre>
         <div class="output-actions"><button id="copy" class="secondary" disabled>Copy Markdown</button><button id="download" class="secondary" disabled>Download .md</button></div>
       </section>
     </div>
