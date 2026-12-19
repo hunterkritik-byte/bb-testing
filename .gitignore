@@ -1,5 +1,1 @@
-.venv/
-__pycache__/
-.pytest_cache/
-.env
-*.pyc
+.venv/\n__pycache__/\n.pytest_cache/\n.env\n.bb-testing-data/\n*.pyc\n
