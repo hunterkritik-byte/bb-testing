@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BB Testing — Report Studio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">BB<span>Testing</span></a>
+    <span class="status"><i></i> Local report studio</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">SECURITY RESEARCH WORKSPACE · v0.1</p>
+      <h1>Turn raw findings into<br><em>clear security reports.</em></h1>
+      <p class="lede">Add what you actually observed. BB Testing will structure it, improve the writing, and flag missing evidence without making up details.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel form-panel">
+        <div class="panel-head"><div><p class="eyebrow">01 / FINDING INPUT</p><h2>Research notes</h2></div><span class="tag">DRAFT</span></div>
+        <form id="finding-form">
+          <label>Vulnerability title<input name="title" placeholder="e.g. Improper authorization on project export"></label>
+          <label>Affected asset / in-scope target<input name="target" placeholder="Exact host, URL, product, or component"></label>
+          <label>Summary<textarea name="summary" rows="3" placeholder="What is the issue, and where does it occur?"></textarea></label>
+          <label>Technical details<textarea name="weakness" rows="4" placeholder="Explain the root cause and relevant technical behavior."></textarea></label>
+          <label>Preconditions<textarea name="preconditions" rows="2" placeholder="Required account role, configuration, or state."></textarea></label>
+          <label>Steps to reproduce<textarea name="steps" rows="5" placeholder="Only include steps you actually performed on an authorized target."></textarea></label>
+          <div class="two">
+            <label>Observed result<textarea name="observed" rows="3" placeholder="What happened?"></textarea></label>
+            <label>Expected result<textarea name="expected" rows="3" placeholder="What should happen?"></textarea></label>
+          </div>
+          <label>Security impact<textarea name="impact" rows="3" placeholder="Describe demonstrated security consequences. Avoid speculation."></textarea></label>
+          <label>Evidence<textarea name="evidence" rows="3" placeholder="Evidence references, response snippets, screenshots you have, or logs. Do not paste secrets."></textarea></label>
+          <label>Suggested remediation<textarea name="suggested_fix" rows="3" placeholder="Optional: a practical fix, if known."></textarea></label>
+          <div class="actions"><button type="submit" id="generate">Generate report <span>↗</span></button><button type="reset" class="secondary">Clear</button></div>
+        </form>
+        <p class="privacy-note">Use only for authorized research. Avoid entering credentials, private keys, personal data, or customer secrets.</p>
+      </section>
+      <section class="panel output-panel">
+        <div class="panel-head"><div><p class="eyebrow">02 / REPORT OUTPUT</p><h2>Report preview</h2></div><span id="mode" class="tag">WAITING</span></div>
+        <div id="warnings" class="warnings" hidden></div>
+        <pre id="output" class="output-placeholder">Your report will appear here.
+
+Tip: specific observations produce stronger reports. Missing information will be flagged rather than guessed.</pre>
+        <div class="output-actions"><button id="copy" class="secondary" disabled>Copy Markdown</button><button id="download" class="secondary" disabled>Download .md</button></div>
+      </section>
+    </div>
+    <footer>BB Testing <span>·</span> Evidence first. Claims second.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
